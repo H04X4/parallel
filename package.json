@@ -1,0 +1,11 @@
+{
+  "name": "parallel",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.4.0",
+  "scripts": {
+    "web": "pnpm --filter @parallel/mobile web",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint": "pnpm -r --if-present lint"
+  }
+}

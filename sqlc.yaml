@@ -1,0 +1,94 @@
+# sqlc: генерация типобезопасного Go-кода из SQL.
+# Каждый сервис генерирует код только по своим запросам и своей схеме.
+#
+# ВАЖНО: sqlc падает, если файл queries.sql ещё не создан.
+# Сначала создай queries.sql сервиса, потом выполни `sqlc generate`.
+version: "2"
+sql:
+  - engine: postgresql
+    queries: services/auth/internal/infrastructure/postgres/queries.sql
+    schema: migrations/auth
+    gen:
+      go:
+        package: sqlc
+        out: services/auth/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/user/internal/infrastructure/postgres/queries.sql
+    schema: migrations/user
+    gen:
+      go:
+        package: sqlc
+        out: services/user/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/catalog/internal/infrastructure/postgres/queries.sql
+    schema: migrations/catalog
+    gen:
+      go:
+        package: sqlc
+        out: services/catalog/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/basket/internal/infrastructure/postgres/queries.sql
+    schema: migrations/basket
+    gen:
+      go:
+        package: sqlc
+        out: services/basket/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/optimization/internal/infrastructure/postgres/queries.sql
+    schema: migrations/optimization
+    gen:
+      go:
+        package: sqlc
+        out: services/optimization/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/receipt/internal/infrastructure/postgres/queries.sql
+    schema: migrations/receipt
+    gen:
+      go:
+        package: sqlc
+        out: services/receipt/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/charity/internal/infrastructure/postgres/queries.sql
+    schema: migrations/charity
+    gen:
+      go:
+        package: sqlc
+        out: services/charity/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
+
+  - engine: postgresql
+    queries: services/analytics/internal/infrastructure/postgres/queries.sql
+    schema: migrations/analytics
+    gen:
+      go:
+        package: sqlc
+        out: services/analytics/internal/infrastructure/postgres/sqlc
+        sql_package: pgx/v5
+        emit_pointers_for_null_types: true
+        emit_empty_slices: true
